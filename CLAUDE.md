@@ -15,8 +15,8 @@ Sequential pipeline: Planner -> State Bridge -> Researcher Loop -> Synthesizer
 
 ```bash
 export GOOGLE_API_KEY=...
-go run . web    # Web UI at localhost:8080
-go run .        # Console mode
+go run . web api webui   # Web UI at localhost:8080
+go run .                 # Console mode
 ```
 
 ## Project structure

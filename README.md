@@ -37,7 +37,7 @@ export GOOGLE_API_KEY=your-key-here
 go run .
 
 # Or launch the web UI
-go run . web
+go run . web api webui
 ```
 
 Once running, type your research topic and press Enter. The agent will work through each phase and output the final report.
@@ -99,17 +99,22 @@ echo "The impact of AI on healthcare in 2026" | go run .
 Launches a browser-based interface at `http://localhost:8080`.
 
 ```bash
-go run . web
+go run . web api webui
 ```
 
 This is the recommended way to use the agent — you get a clean chat interface and the full pipeline always completes.
 
-### API Server Mode
+The `web` command requires sublaunchers:
+- `api` — starts the ADK REST API server
+- `webui` — starts the ADK Web UI frontend
+- `a2a` — (optional) starts an A2A JSON-RPC server
 
-Starts a REST API server for programmatic access.
+### API-Only Mode
+
+Starts only the REST API server without the web frontend.
 
 ```bash
-go run . api
+go run . web api
 ```
 
 ## Example Usage
@@ -287,7 +292,7 @@ When piping input (`echo "topic" | go run .`), stdin closes immediately, and the
 (echo "Your topic"; sleep 300) | go run .
 ```
 
-Or use the web UI (`go run . web`) which doesn't have this limitation.
+Or use the web UI (`go run . web api webui`) which doesn't have this limitation.
 
 ### "Error 503: The service is currently unavailable"
 
